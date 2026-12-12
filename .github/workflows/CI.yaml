@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Git: checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: "PHP: setup 8.3"
         uses: shivammathur/setup-php@v2
         with:
@@ -28,7 +28,7 @@ jobs:
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: "Composer: cache restore"
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Git: checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: "PHP: setup 8.3"
         uses: shivammathur/setup-php@v2
         with:
@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Git: checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: "PHP: setup 8.3"
         uses: shivammathur/setup-php@v2
         with:
@@ -73,7 +73,7 @@ jobs:
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: "Composer: cache restore"
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
@@ -103,10 +103,12 @@ jobs:
             dependencies: 'high'
           - php-version: '8.5'
             dependencies: 'high'
+          - php-version: '8.6'
+            dependencies: 'high'
       fail-fast: false
     steps:
       - name: "Git: Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: "PHP: setup ${{ matrix.php-version }}"
         uses: shivammathur/setup-php@v2
         with:
@@ -120,7 +122,7 @@ jobs:
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: "Composer: cache restore"
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}-${{ matrix.php-version }}-${{ matrix.dependencies }}
@@ -159,7 +161,7 @@ jobs:
         #  - macos-latest
     runs-on: ${{ matrix.os }}
     steps:
-      -   uses: actions/checkout@v4
+      -   uses: actions/checkout@v7
 
       -   name: "PHP: setup (8.5)"
           uses: shivammathur/setup-php@v2
